@@ -58,6 +58,8 @@ set(SETTINGS_CORE_PAGE_SOURCES
     network/vpn/vpnformmodel.cpp
     shortcuts/shortcutsmodel.cpp
     softwareupdate/softwareupdate.cpp
+    storage/diskname.cpp
+    storage/storagescan.cpp
     wallpaper/wallpapers.cpp
 )
 set(SETTINGS_CORE_SOURCES src/common/diskspace.cpp)
