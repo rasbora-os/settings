@@ -60,7 +60,7 @@ set(SETTINGS_CORE_PAGE_SOURCES
     softwareupdate/softwareupdate.cpp
     wallpaper/wallpapers.cpp
 )
-set(SETTINGS_CORE_SOURCES)
+set(SETTINGS_CORE_SOURCES src/common/diskspace.cpp)
 foreach(source ${SETTINGS_CORE_PAGE_SOURCES})
     string(REGEX REPLACE "/.*" "" page ${source})
     if(page IN_LIST SETTINGS_BUILT_PAGES)
