@@ -90,7 +90,7 @@ public:
         }
 
         m_unavailable = content()->addChild<NoteCard>(
-                tr("Hot corners are managed by the Cutefish compositor, which is not running."));
+                tr("Hot corners are managed by the Rasbora compositor, which is not running."));
         m_unavailable->setName("hotcorners:unavailable");
 
         m_list = content()->addChild<Card>(Card::Style::List);

@@ -1258,8 +1258,8 @@ msgid "Lock Screen"
 msgstr "Scherm vergrendelen"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid "Hot corners are managed by the Cutefish compositor, which is not running."
-msgstr "Actieve hoeken worden beheerd door de Cutefish-compositor, die niet actief is."
+msgid "Hot corners are managed by the Rasbora compositor, which is not running."
+msgstr "Actieve hoeken worden beheerd door de Rasbora-compositor, die niet actief is."
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Top left"
@@ -1296,8 +1296,8 @@ msgid "Input method"
 msgstr "Invoermethode"
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid "Input methods can only be selected in a Cutefish Wayland session."
-msgstr "Invoermethoden kunnen alleen in een Cutefish Wayland-sessie worden gekozen."
+msgid "Input methods can only be selected in a Rasbora Wayland session."
+msgstr "Invoermethoden kunnen alleen in een Rasbora Wayland-sessie worden gekozen."
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "The selected input method is not running."
@@ -2072,8 +2072,8 @@ msgid "Computer control"
 msgstr "Computerbediening"
 
 #: src/pages/privacy/privacypage.cpp
-msgid "Computer control is managed by the Cutefish compositor, which is not running."
-msgstr "Computerbediening wordt beheerd door de Cutefish-compositor, die niet actief is."
+msgid "Computer control is managed by the Rasbora compositor, which is not running."
+msgstr "Computerbediening wordt beheerd door de Rasbora-compositor, die niet actief is."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "No apps are allowed to control this computer without asking."
@@ -2471,8 +2471,8 @@ msgid "The shortcut could not be changed."
 msgstr "De sneltoets kan niet worden gewijzigd."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
-msgstr "Sneltoetsen worden beheerd door de Cutefish-compositor, die niet actief is."
+msgid "Keyboard shortcuts are managed by the Rasbora compositor, which is not running."
+msgstr "Sneltoetsen worden beheerd door de Rasbora-compositor, die niet actief is."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"

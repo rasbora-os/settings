@@ -159,7 +159,7 @@ public:
     {
         Section* section = content()->addChild<Section>(tr("Computer control"));
         m_unavailable = section->addChild<NoteCard>(
-                tr("Computer control is managed by the Cutefish compositor, which is not running."));
+                tr("Computer control is managed by the Rasbora compositor, which is not running."));
         m_empty = section->addChild<NoteCard>(tr("No apps are allowed to control this computer without asking."));
         m_list = section->addChild<Card>(Card::Style::List);
 

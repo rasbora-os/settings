@@ -1246,8 +1246,8 @@ msgid "Lock Screen"
 msgstr "Lukitusnäyttö"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid "Hot corners are managed by the Cutefish compositor, which is not running."
-msgstr "Aktiivisia kulmia hallitsee Cutefish-koostin, joka ei ole käynnissä."
+msgid "Hot corners are managed by the Rasbora compositor, which is not running."
+msgstr "Aktiivisia kulmia hallitsee Rasbora-koostin, joka ei ole käynnissä."
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Top left"
@@ -1284,8 +1284,8 @@ msgid "Input method"
 msgstr "Syöttötapa"
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid "Input methods can only be selected in a Cutefish Wayland session."
-msgstr "Syöttötapoja voi valita vain Cutefishin Wayland-istunnossa."
+msgid "Input methods can only be selected in a Rasbora Wayland session."
+msgstr "Syöttötapoja voi valita vain Rasborain Wayland-istunnossa."
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "The selected input method is not running."
@@ -2060,8 +2060,8 @@ msgid "Computer control"
 msgstr "Tietokoneen ohjaus"
 
 #: src/pages/privacy/privacypage.cpp
-msgid "Computer control is managed by the Cutefish compositor, which is not running."
-msgstr "Tietokoneen ohjausta hallitsee Cutefish-koostin, joka ei ole käynnissä."
+msgid "Computer control is managed by the Rasbora compositor, which is not running."
+msgstr "Tietokoneen ohjausta hallitsee Rasbora-koostin, joka ei ole käynnissä."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "No apps are allowed to control this computer without asking."
@@ -2459,8 +2459,8 @@ msgid "The shortcut could not be changed."
 msgstr "Pikanäppäintä ei voitu muuttaa."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
-msgstr "Pikanäppäimiä hallitsee Cutefish-koostin, joka ei ole käynnissä."
+msgid "Keyboard shortcuts are managed by the Rasbora compositor, which is not running."
+msgstr "Pikanäppäimiä hallitsee Rasbora-koostin, joka ei ole käynnissä."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"

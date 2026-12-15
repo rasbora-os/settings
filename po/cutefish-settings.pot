@@ -1259,7 +1259,7 @@ msgid "Lock Screen"
 msgstr ""
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid "Hot corners are managed by the Cutefish compositor, which is not running."
+msgid "Hot corners are managed by the Rasbora compositor, which is not running."
 msgstr ""
 
 #: src/pages/hotcorners/hotcornerspage.cpp
@@ -1297,7 +1297,7 @@ msgid "Input method"
 msgstr ""
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid "Input methods can only be selected in a Cutefish Wayland session."
+msgid "Input methods can only be selected in a Rasbora Wayland session."
 msgstr ""
 
 #: src/pages/keyboard/keyboardpage.cpp
@@ -2073,7 +2073,7 @@ msgid "Computer control"
 msgstr ""
 
 #: src/pages/privacy/privacypage.cpp
-msgid "Computer control is managed by the Cutefish compositor, which is not running."
+msgid "Computer control is managed by the Rasbora compositor, which is not running."
 msgstr ""
 
 #: src/pages/privacy/privacypage.cpp
@@ -2472,7 +2472,7 @@ msgid "The shortcut could not be changed."
 msgstr ""
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
+msgid "Keyboard shortcuts are managed by the Rasbora compositor, which is not running."
 msgstr ""
 
 #: src/pages/shortcuts/shortcutspage.cpp

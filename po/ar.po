@@ -1267,8 +1267,8 @@ msgid "Lock Screen"
 msgstr "قفل الشاشة"
 
 #: src/pages/hotcorners/hotcornerspage.cpp
-msgid "Hot corners are managed by the Cutefish compositor, which is not running."
-msgstr "تُدار الزوايا النشطة بواسطة مؤلف Cutefish، وهو لا يعمل."
+msgid "Hot corners are managed by the Rasbora compositor, which is not running."
+msgstr "تُدار الزوايا النشطة بواسطة مؤلف Rasbora، وهو لا يعمل."
 
 #: src/pages/hotcorners/hotcornerspage.cpp
 msgid "Top left"
@@ -1305,8 +1305,8 @@ msgid "Input method"
 msgstr "طريقة الإدخال"
 
 #: src/pages/keyboard/keyboardpage.cpp
-msgid "Input methods can only be selected in a Cutefish Wayland session."
-msgstr "لا يمكن تحديد طرق الإدخال إلا في جلسة Cutefish Wayland."
+msgid "Input methods can only be selected in a Rasbora Wayland session."
+msgstr "لا يمكن تحديد طرق الإدخال إلا في جلسة Rasbora Wayland."
 
 #: src/pages/keyboard/keyboardpage.cpp
 msgid "The selected input method is not running."
@@ -2085,8 +2085,8 @@ msgid "Computer control"
 msgstr "التحكم بالحاسوب"
 
 #: src/pages/privacy/privacypage.cpp
-msgid "Computer control is managed by the Cutefish compositor, which is not running."
-msgstr "يُدار التحكم بالحاسوب بواسطة مؤلف Cutefish، وهو لا يعمل حاليًا."
+msgid "Computer control is managed by the Rasbora compositor, which is not running."
+msgstr "يُدار التحكم بالحاسوب بواسطة مؤلف Rasbora، وهو لا يعمل حاليًا."
 
 #: src/pages/privacy/privacypage.cpp
 msgid "No apps are allowed to control this computer without asking."
@@ -2484,8 +2484,8 @@ msgid "The shortcut could not be changed."
 msgstr "تعذر تغيير الاختصار."
 
 #: src/pages/shortcuts/shortcutspage.cpp
-msgid "Keyboard shortcuts are managed by the Cutefish compositor, which is not running."
-msgstr "تُدار اختصارات لوحة المفاتيح عبر مؤلف Cutefish، وهو لا يعمل."
+msgid "Keyboard shortcuts are managed by the Rasbora compositor, which is not running."
+msgstr "تُدار اختصارات لوحة المفاتيح عبر مؤلف Rasbora، وهو لا يعمل."
 
 #: src/pages/shortcuts/shortcutspage.cpp
 msgid "Restore all defaults"
