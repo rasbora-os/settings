@@ -9,6 +9,7 @@
 #include "window/page.h"
 
 using namespace cutefish::ui;
+using cutefish::i18n::tr;
 using cutefish::i18n::trNoop;
 
 namespace settings {
@@ -176,6 +177,47 @@ const PageInfo* findPage(const std::string& id)
             return &page;
     }
     return nullptr;
+}
+
+// gettext("") is the catalog's header, never a translation.
+static std::string translate(const std::string& text)
+{
+    return text.empty() ? std::string() : std::string(tr(text.c_str()));
+}
+
+static void appendTerms(std::string& terms, const std::string& more)
+{
+    if (more.empty())
+        return;
+    if (!terms.empty())
+        terms += ", ";
+    terms += more;
+}
+
+std::string pageListing()
+{
+    std::string listing;
+    for (const PageInfo& page : pages()) {
+        if (page.name.empty() || !page.create)
+            continue;
+        const std::string title = translate(page.title);
+        const std::string keywords = translate(page.keywords);
+        std::string terms = keywords;
+        if (title != page.title)
+            appendTerms(terms, page.title);
+        if (keywords != page.keywords)
+            appendTerms(terms, page.keywords);
+        const PageInfo* parent = page.parentId.empty() ? nullptr : findPage(page.parentId);
+        listing += page.name;
+        listing += '\t';
+        listing += title;
+        listing += '\t';
+        listing += terms;
+        listing += '\t';
+        listing += parent ? translate(parent->title) : std::string();
+        listing += '\n';
+    }
+    return listing;
 }
 
 } // namespace settings
