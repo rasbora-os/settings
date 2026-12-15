@@ -8,6 +8,7 @@
 #include "scenario.h"
 #include "ui/application.h"
 #include "ui/keys.h"
+#include "window/pagelist.h"
 
 using namespace cutefish::ui;
 
@@ -114,4 +115,15 @@ TEST(Foundation, SearchFoldsCaseBeyondAscii)
     // The Kelvin sign folds to "k", as "Ü" folds to "ü" in a translated title.
     driver.typeText("Keyb");
     EXPECT_TRUE(driver.shows("result:keyboard"));
+}
+
+TEST(Foundation, PageListingHoldsThePagesThatOpenByName)
+{
+    const std::string listing = settings::pageListing();
+    EXPECT_NE(listing.find("wlan\tWi-Fi\twireless, WLAN,"), std::string::npos);
+    EXPECT_NE(listing.find("\nhotspot\tHotspot\ttethering,"), std::string::npos);
+    EXPECT_NE(listing.find("\tNetwork\n"), std::string::npos);
+    // Fonts has no name for -m to take.
+    EXPECT_EQ(listing.find("\tFonts\t"), std::string::npos);
+    EXPECT_EQ(listing.back(), '\n');
 }

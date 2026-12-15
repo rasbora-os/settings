@@ -8,6 +8,7 @@
 #include "base/i18n.h"
 #include "ui/application.h"
 #include "window/options.h"
+#include "window/pagelist.h"
 #include "window/settingswindow.h"
 
 using namespace cutefish;
@@ -23,6 +24,7 @@ static void printHelp(const char* program)
            "Options:\n"
            "  -h, --help                     Displays help on commandline options.\n"
            "  -m <module>                    Switch to module\n"
+           "  --list-pages                   Print the pages -m opens, for the shell's search\n"
            "  --join-wifi <access point>     Join the Wi-Fi network of an access point\n"
            "  --mock-network                 Show sample network data\n"
            "  --mock-battery                 Show sample battery data\n"
@@ -36,6 +38,7 @@ int main(int argc, char** argv)
     // The menu bar's way to an enterprise network: the user name is asked for here.
     std::string accessPoint;
     settings::Options options;
+    bool listPages = false;
     for (int i = 1; i < argc; ++i) {
         const std::string argument = argv[i];
         const auto value = [&](const std::string& name, std::string& out) {
@@ -57,6 +60,8 @@ int main(int argc, char** argv)
             printHelp(argv[0]);
             return 0;
         } else if (value("-m", module) || value("--join-wifi", accessPoint)) {
+        } else if (argument == "--list-pages") {
+            listPages = true;
         } else if (argument == "--mock-network") {
             options.mockNetwork = true;
         } else if (argument == "--mock-battery") {
@@ -70,6 +75,12 @@ int main(int argc, char** argv)
         }
     }
     settings::setOptions(options);
+
+    if (listPages) {
+        i18n::setDomain("cutefish-settings");
+        fputs(settings::pageListing().c_str(), stdout);
+        return 0;
+    }
 
     ui::Application application(argc, argv);
     application.setApplicationId("cutefish-settings");

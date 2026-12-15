@@ -68,5 +68,8 @@ public:
 // Sidebar pages in sidebar order, then sub pages.
 const std::vector<PageInfo>& pages();
 const PageInfo* findPage(const std::string& id);
+// The shell's search reads this from --list-pages: a line for each page -m
+// opens, holding its name, title, search terms and parent title, tab-separated.
+std::string pageListing();
 
 } // namespace settings
