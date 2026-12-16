@@ -11,10 +11,12 @@
 #include "base/desktop_entry.h"
 #include "base/i18n.h"
 #include "base/signal.h"
+#include "pages/privacy/quicksearchconfig.h"
 #include "ui/button.h"
 #include "ui/cell_layout.h"
 #include "ui/icon.h"
 #include "ui/label.h"
+#include "ui/switch.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
@@ -166,6 +168,18 @@ public:
         m_note = content()->addChild<Footnote>(
                 tr("An app you always allow can let its agent see the screen and use the pointer and keyboard "
                    "without asking first. The Stop button in the menu bar still shows while it is in control."));
+
+        Section* search = content()->addChild<Section>(tr("Quick Search"));
+        Card* searchCard = search->addChild<Card>(Card::Style::List);
+        m_agentConversations = searchCard->addChild<SwitchRow>(tr("Find Claude Code and Codex conversations"));
+        m_agentConversations->setName("privacy:agentConversations");
+        m_agentConversations->control()->setName("privacy:agentConversationsSwitch");
+        m_agentConversations->setChecked(searchesAgentConversations());
+        m_agentConversations->onToggled = [](bool checked) { setSearchesAgentConversations(checked); };
+        content()->addChild<Footnote>(
+                tr("Quick Search reads the conversations these agents keep on this computer, from the terminal "
+                   "and their apps alike, and keeps what it finds only in memory."));
+
         m_subscription = m_control.changed.connect([this] { update(); });
         // Names and icons come once the registry has read the desktop entries.
         m_registry = ApplicationRegistry::instance().changed.connect([this] { update(); });
@@ -200,6 +214,7 @@ private:
     Card* m_list;
     Footnote* m_note;
     std::vector<ListRow*> m_rows;
+    SwitchRow* m_agentConversations;
 };
 
 } // namespace
