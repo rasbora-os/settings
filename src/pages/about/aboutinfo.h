@@ -6,8 +6,6 @@
 #include <cstdint>
 #include <string>
 
-#include "common/diskspace.h"
-
 namespace settings {
 
 // What the About page tells about the system.
@@ -32,7 +30,8 @@ std::string memorySize();
 // "<used> / <total>" of the root file system.
 std::string internalStorage();
 
-using settings::formatByteSize;
+// With binary units, B through YB, whole numbers.
+std::string formatByteSize(double size);
 
 } // namespace about
 

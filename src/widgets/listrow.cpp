@@ -5,10 +5,8 @@
 #include "widgets/listrow.h"
 
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 
-#include "ui/animation.h"
 #include "ui/color_provider.h"
 #include "ui/icon.h"
 #include "ui/keys.h"
@@ -24,22 +22,6 @@
 using namespace cutefish::ui;
 
 namespace settings {
-
-// Holds the details panel and shows as much of it as the row has unfolded.
-class DetailsClip : public View
-{
-public:
-    DetailsClip() { setClipsChildren(true); }
-
-protected:
-    void layout() override
-    {
-        if (children().empty())
-            return;
-        View* content = children().front().get();
-        content->setGeometry({0, 0, geometry().width, content->heightForWidth(geometry().width)});
-    }
-};
 
 ListRow::ListRow(std::string text)
     : m_text(std::move(text))
@@ -59,8 +41,6 @@ ListRow::ListRow(std::string text)
     setLayoutHints({.fillWidth = true});
     setTracksHover(true);
 }
-
-ListRow::~ListRow() = default;
 
 void ListRow::hoverChanged()
 {
@@ -97,38 +77,6 @@ void ListRow::setLeadingView(std::unique_ptr<View> view)
     m_leadingBox->setVisible(m_leading != nullptr);
     if (m_leading)
         m_leadingBox->addChild(std::move(view));
-}
-
-ColumnLayout* ListRow::details()
-{
-    if (!m_details) {
-        m_detailsClip = addChild<DetailsClip>();
-        m_details = m_detailsClip->addChild<ColumnLayout>();
-    }
-    return m_details;
-}
-
-void ListRow::setExpanded(bool expanded)
-{
-    if (expanded == m_expanded)
-        return;
-    m_expanded = expanded;
-    if (!window()) {
-        m_unfolded = expanded ? 1 : 0;
-        requestLayout();
-        return;
-    }
-    if (!m_detailsAnimation) {
-        m_detailsAnimation = std::make_unique<Animation>(window());
-        m_detailsAnimation->setDuration(std::chrono::milliseconds(200));
-        m_detailsAnimation->setEasing(Animation::Easing::OutSine);
-        m_detailsAnimation->onUpdate = [this](double value) {
-            m_unfolded = m_unfoldedFrom + ((m_expanded ? 1 : 0) - m_unfoldedFrom) * value;
-            requestLayout();
-        };
-    }
-    m_unfoldedFrom = m_unfolded;
-    m_detailsAnimation->start();
 }
 
 void ListRow::setInteractive(bool interactive)
@@ -178,13 +126,6 @@ double ListRow::rowHeight() const
     return rowHeightForWidth(geometry().width);
 }
 
-double ListRow::detailsHeight(double width) const
-{
-    if (!m_details || m_unfolded <= 0)
-        return 0;
-    return m_details->heightForWidth(width - 2 * metrics::cardHorizontalPadding) * m_unfolded;
-}
-
 SizeF ListRow::sizeHint() const
 {
     const SizeF row = m_row->sizeHint();
@@ -194,7 +135,7 @@ SizeF ListRow::sizeHint() const
 
 double ListRow::heightForWidth(double width) const
 {
-    return rowHeightForWidth(width) + detailsHeight(width);
+    return rowHeightForWidth(width);
 }
 
 // The last item's Layout.rightMargin, when it reaches past the content edge
@@ -225,12 +166,6 @@ void ListRow::layout()
     const double rowHeight = rowHeightForWidth(width);
     m_row->setGeometry({metrics::cardHorizontalPadding, 0,
                         std::max(0.0, width - 2 * metrics::cardHorizontalPadding), rowHeight});
-    if (m_detailsClip) {
-        m_detailsClip->setVisible(m_unfolded > 0);
-        m_detailsClip->setGeometry({metrics::cardHorizontalPadding, rowHeight,
-                                    std::max(0.0, width - 2 * metrics::cardHorizontalPadding),
-                                    detailsHeight(width)});
-    }
 }
 
 void ListRow::setViewIndex(ListView* view, int index)
@@ -283,15 +218,13 @@ void ListRow::paint(Painter& painter)
     const Neighbours around = neighbours();
     const double width = geometry().width;
     const double rowHeight = m_row->geometry().height;
-    const double unfolded = m_detailsClip ? m_detailsClip->geometry().height : 0;
 
     // One shape only: overlapping translucent pieces would darken where they
-    // meet. Corners that meet a neighbouring row, or the row's own unfolded
-    // details, are pushed outside the clip.
+    // meet. Corners that meet a neighbouring row are pushed outside the clip.
     if (isHighlighted()) {
         const double radius = theme.bigRadius;
         const double top = around.first ? 0 : -radius;
-        const double bottom = around.last && !m_expanded ? rowHeight : rowHeight + radius;
+        const double bottom = around.last ? rowHeight : rowHeight + radius;
         painter.save();
         painter.clip({0, 0, width, rowHeight});
         painter.drawRoundedRect({0, top, width, bottom - top}, {radius, 0, themeCorners()},
@@ -301,7 +234,7 @@ void ListRow::paint(Painter& painter)
 
     // A highlight hides the separators it touches, as the translucent fill
     // would otherwise show them through.
-    if (m_separatorVisible && !around.last && !(isHighlighted() && unfolded == 0)
+    if (m_separatorVisible && !around.last && !isHighlighted()
         && !(around.next && around.next->isHighlighted())) {
         const double height = geometry().height;
         // One device pixel at any scale, snapped as FishUI's RoundedRectangle.
