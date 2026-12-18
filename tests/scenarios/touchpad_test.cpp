@@ -9,6 +9,7 @@
 #include "scenario.h"
 #include "service_thread.h"
 #include "touchpad_fake.h"
+#include "widgets/rowcombobox.h"
 #include "widgets/sliderrow.h"
 
 using namespace cutefish::base;
@@ -74,4 +75,20 @@ TEST_F(TouchpadTest, PageFollowsWhatThePadCanDo)
     });
     ASSERT_TRUE(TestDriver::waitFor([&] { return scroll->value() == 6; }));
     EXPECT_TRUE(tapDragging->isEnabled());
+}
+
+TEST_F(TouchpadTest, SwipeFingersFollowTheCompositorAndAreSetFromTheRow)
+{
+    Scenario scenario("touchpad");
+    TestDriver& driver = scenario.driver;
+    const auto* row = driver.find<ComboRow>("touchpad:swipeFingers");
+    ASSERT_NE(row, nullptr);
+    EXPECT_EQ(row->control()->currentIndex(), 0);
+
+    row->control()->onActivated(1);
+    ASSERT_TRUE(TestDriver::waitFor([&] {
+        std::lock_guard guard(fake.mutex);
+        return fake.swipeFingers == 4;
+    }));
+    ASSERT_TRUE(TestDriver::waitFor([&] { return row->control()->currentIndex() == 1; }));
 }

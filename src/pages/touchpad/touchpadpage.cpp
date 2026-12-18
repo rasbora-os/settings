@@ -80,6 +80,13 @@ public:
                             kDefaultScrollSpeed * std::pow(2, (std::round(value) - kDefaultScrollStep) / 3));
         };
 
+        m_swipeFingers = m_gestureCard->addChild<ComboRow>(tr("Swipe gestures"));
+        m_swipeFingers->setName("touchpad:swipeFingers");
+        m_swipeFingers->control()->setItems(std::vector<std::string>{tr("Three fingers"), tr("Four fingers")});
+        m_swipeFingers->control()->onActivated = [this](int index) {
+            m_touchpad.call("setSwipeFingers", int32_t(index == 0 ? 3 : 4));
+        };
+
         m_changed = m_touchpad.changed.connect([this] { update(); });
         update();
     }
@@ -107,6 +114,7 @@ private:
         m_naturalScroll->setChecked(m_touchpad.boolValue("naturalScroll", true));
         m_pointerSpeed->setValue(
                 std::round((m_touchpad.doubleValue("pointerAcceleration", 0) + 1) * kPointerSteps / 2));
+        m_swipeFingers->control()->setCurrentIndex(m_touchpad.intValue("swipeFingers", 3) == 4 ? 1 : 0);
         // The compositor's default: content under the fingers at 150%.
         m_scrollSpeed->setValue(std::round(
                 kDefaultScrollStep + 3 * std::log2(m_touchpad.doubleValue("scrollSpeed", 0.5) / kDefaultScrollSpeed)));
@@ -125,6 +133,7 @@ private:
     SwitchRow* m_naturalScroll;
     SliderRow* m_pointerSpeed;
     SliderRow* m_scrollSpeed;
+    ComboRow* m_swipeFingers;
 };
 
 } // namespace

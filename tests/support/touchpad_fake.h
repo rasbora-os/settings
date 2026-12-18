@@ -18,6 +18,7 @@ struct FakeTouchpad
     bool tapToClick = false;
     double pointerAcceleration = 0;
     double scrollSpeed = 0.5;
+    int swipeFingers = 3;
     cutefish::base::dbus::Object* object = nullptr;
 };
 
@@ -45,7 +46,12 @@ inline std::shared_ptr<void> serveTouchpad(cutefish::base::dbus::Connection& bus
     });
     object->addProperty("secondaryClickConfigurable", [] { return false; });
     object->addProperty("twoFingerSecondaryClick", [] { return true; });
+    object->addProperty("swipeFingers", [&fake] {
+        std::lock_guard guard(fake.mutex);
+        return int32_t(fake.swipeFingers);
+    });
     object->addSignal("tapToClickChanged", "");
+    object->addSignal("swipeFingersChanged", "");
     object->addSignal("scrollSpeedChanged", "");
     object->addMethod("setTapToClick", [&fake, object = object.get()](bool enabled) {
         {
@@ -60,6 +66,13 @@ inline std::shared_ptr<void> serveTouchpad(cutefish::base::dbus::Connection& bus
             fake.scrollSpeed = speed;
         }
         object->emitSignal("scrollSpeedChanged");
+    });
+    object->addMethod("setSwipeFingers", [&fake, object = object.get()](int32_t fingers) {
+        {
+            std::lock_guard guard(fake.mutex);
+            fake.swipeFingers = fingers;
+        }
+        object->emitSignal("swipeFingersChanged");
     });
     object->publish();
     fake.object = object.get();

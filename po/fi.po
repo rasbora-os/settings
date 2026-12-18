@@ -2892,3 +2892,15 @@ msgstr "Asetukset"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Ei tuloksia"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe gestures"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Four fingers"
+msgstr ""

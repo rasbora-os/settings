@@ -2904,3 +2904,15 @@ msgstr "Einstellungen"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Keine Ergebnisse"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe gestures"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Four fingers"
+msgstr ""

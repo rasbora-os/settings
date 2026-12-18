@@ -2905,3 +2905,15 @@ msgstr "Inställningar"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Inga resultat"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe gestures"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Four fingers"
+msgstr ""
