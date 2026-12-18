@@ -75,6 +75,7 @@ public:
                     "org.cutefish.Services.Brightness")
     {
         m_matches.push_back(m_service.onSignal("displaysChanged", [this](const base::dbus::Message&) { refresh(); }));
+        m_matches.push_back(m_service.onSignal("automaticChanged", [this](const base::dbus::Message&) { refresh(); }));
         m_matches.push_back(
                 m_service.onSignal("displayBrightnessChanged", [this](const base::dbus::Message& message) {
                     std::string display;
@@ -102,6 +103,16 @@ public:
             m_service.send("setDisplayBrightness", m_display, int32_t(value));
     }
 
+    // The service follows the light sensor for the first of its displays only.
+    bool automaticAvailable() const { return m_automaticAvailable; }
+    bool automatic() const { return m_automatic; }
+
+    void setAutomatic(bool automatic)
+    {
+        if (m_automaticAvailable)
+            m_service.send("setAutomatic", automatic);
+    }
+
     // available() or value() changed.
     base::Signal<> changed;
 
@@ -116,8 +127,13 @@ private:
             if (const auto value = m_service.call("displayBrightness", m_display).value<int32_t>())
                 handleValueChanged(m_display, *value);
         }
-        if (m_available != available) {
+        const bool automaticAvailable = available && displays->front() == m_display
+                                        && m_service.property<bool>("automaticAvailable").value_or(false);
+        const bool automatic = automaticAvailable && m_service.property<bool>("automatic").value_or(false);
+        if (m_available != available || m_automaticAvailable != automaticAvailable || m_automatic != automatic) {
             m_available = available;
+            m_automaticAvailable = automaticAvailable;
+            m_automatic = automatic;
             changed.emit();
         }
     }
@@ -134,6 +150,8 @@ private:
     std::vector<base::dbus::Match> m_matches;
     std::string m_display;
     bool m_available = false;
+    bool m_automaticAvailable = false;
+    bool m_automatic = false;
     int m_value = 0;
 };
 
@@ -292,6 +310,11 @@ private:
         slider->setStepSize(1);
         slider->onMoved = [this](double) { m_brightnessTimer.start(); };
         slider->setValueToolTip([](double value) { return std::to_string(std::lround(value)); });
+
+        m_automaticBrightness = card->addChild<SwitchRow>(tr("Automatically adjust brightness"));
+        m_automaticBrightness->setName("display:automaticBrightness");
+        m_automaticBrightness->control()->setName("display:automaticBrightnessSwitch");
+        m_automaticBrightness->onToggled = [this](bool checked) { m_brightness.setAutomatic(checked); };
 
         m_resolution = card->addChild<ComboRow>(tr("Resolution"))->control();
         m_resolution->setName("display:resolution");
@@ -492,6 +515,8 @@ private:
     void updateBrightness()
     {
         m_brightnessRow->setVisible(m_brightness.available());
+        m_automaticBrightness->setVisible(m_brightness.automaticAvailable());
+        m_automaticBrightness->setChecked(m_brightness.automatic());
         if (!m_brightnessSlider->slider()->isPressed() && !m_brightnessTimer.isActive())
             m_brightnessSlider->slider()->setValue(m_brightness.value());
     }
@@ -562,6 +587,7 @@ private:
     ColumnLayout* m_screenPage;
     HalfRow* m_brightnessRow;
     RowSlider* m_brightnessSlider;
+    SwitchRow* m_automaticBrightness;
     RowComboBox* m_resolution;
     RowComboBox* m_refreshRate;
     RowComboBox* m_scale;

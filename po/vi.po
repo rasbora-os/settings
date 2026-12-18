@@ -2909,3 +2909,7 @@ msgstr "Ba ngón tay"
 #: src/pages/touchpad/touchpadpage.cpp
 msgid "Four fingers"
 msgstr "Bốn ngón tay"
+
+#: src/pages/display/displaypage.cpp
+msgid "Automatically adjust brightness"
+msgstr "Tự động điều chỉnh độ sáng"

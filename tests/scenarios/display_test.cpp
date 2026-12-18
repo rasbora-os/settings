@@ -21,6 +21,7 @@
 #include "cutefish/display/display_types.h"
 #include "scenario.h"
 #include "ui/keys.h"
+#include "widgets/listrow.h"
 #include "widgets/rowcombobox.h"
 
 using namespace cutefish;
@@ -72,6 +73,7 @@ public:
     std::vector<std::string> confirmed() const { return locked(m_confirmed); }
     int32_t schedule() const { return locked(m_schedule); }
     std::vector<std::string> brightnessDisplays() const { return locked(m_brightnessDisplays); }
+    bool automaticBrightness() const { return locked(m_automaticBrightness); }
 
 private:
     template<typename T>
@@ -203,6 +205,16 @@ private:
         brightness.addMethod("displays", [this] { return locked(m_brightnessDisplays); });
         brightness.addMethod("displayBrightness", [](const std::string&) { return int32_t(70); });
         brightness.addMethod("setDisplayBrightness", [](const std::string&, int32_t) {});
+        brightness.addProperty("automaticAvailable", [] { return true; });
+        brightness.addProperty("automatic", [this] { return locked(m_automaticBrightness); });
+        brightness.addMethod("setAutomatic", [&](bool value) {
+            {
+                std::lock_guard lock(m_mutex);
+                m_automaticBrightness = value;
+            }
+            brightness.emitSignal("automaticChanged");
+        });
+        brightness.addSignal("automaticChanged", "");
         brightness.addSignal("displaysChanged", "");
         brightness.addSignal("displayBrightnessChanged", "si");
         brightness.publish();
@@ -222,6 +234,7 @@ private:
     std::vector<std::string> m_confirmed;
     int32_t m_schedule = 0;
     std::vector<std::string> m_brightnessDisplays;
+    bool m_automaticBrightness = true;
 };
 
 // Five seconds, as the services answer on a thread of their own.
@@ -280,6 +293,21 @@ TEST_F(DisplayPageTest, NamesTheOnlyScreen)
     EXPECT_EQ(currentText("display:scale"), "150% (Recommended)");
     EXPECT_EQ(currentText("display:rotation"), "Normal");
     EXPECT_EQ(driver().shows("display:brightness"), !services->brightnessDisplays().empty());
+}
+
+TEST_F(DisplayPageTest, AutomaticBrightnessFollowsTheServiceAndTurnsOff)
+{
+    if (services->brightnessDisplays().empty())
+        GTEST_SKIP() << "no DRM card for the panel's connector name";
+    ASSERT_TRUE(waitFor([this] { return driver().shows("display:automaticBrightness"); }));
+    const auto* row = driver().find<settings::SwitchRow>("display:automaticBrightness");
+    ASSERT_NE(row, nullptr);
+    EXPECT_TRUE(row->isChecked());
+
+    scrollTo(driver(), "page:display", "display:automaticBrightnessSwitch");
+    driver().click("display:automaticBrightnessSwitch");
+    ASSERT_TRUE(waitFor([this] { return !services->automaticBrightness(); }));
+    ASSERT_TRUE(waitFor([&] { return !row->isChecked(); }));
 }
 
 TEST_F(DisplayPageTest, ScaleAppliesAtOnce)
