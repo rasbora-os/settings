@@ -92,3 +92,21 @@ TEST_F(TouchpadTest, SwipeFingersFollowTheCompositorAndAreSetFromTheRow)
     }));
     ASSERT_TRUE(TestDriver::waitFor([&] { return row->control()->currentIndex() == 1; }));
 }
+
+TEST_F(TouchpadTest, TheGesturesAreListedWithTheFingersChosen)
+{
+    Scenario scenario("touchpad");
+    TestDriver& driver = scenario.driver;
+    EXPECT_TRUE(driver.shows("touchpad:gestureList"));
+    const auto* desks = driver.find<InfoRow>("touchpad:gesture:desks");
+    ASSERT_NE(desks, nullptr);
+    EXPECT_NE(driver.texts("touchpad:gesture:desks").back().find("three fingers"), std::string::npos);
+
+    const auto* row = driver.find<ComboRow>("touchpad:swipeFingers");
+    ASSERT_NE(row, nullptr);
+    row->control()->onActivated(1);
+    EXPECT_TRUE(TestDriver::waitFor([&] {
+        const auto texts = driver.texts("touchpad:gesture:desks");
+        return !texts.empty() && texts.back().find("four fingers") != std::string::npos;
+    }));
+}

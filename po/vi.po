@@ -2913,3 +2913,55 @@ msgstr "Bốn ngón tay"
 #: src/pages/display/displaypage.cpp
 msgid "Automatically adjust brightness"
 msgstr "Tự động điều chỉnh độ sáng"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Gestures"
+msgstr "Cử chỉ"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Switch between desks"
+msgstr "Chuyển giữa các desktop"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Mission Control"
+msgstr "Mission Control"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "App Exposé"
+msgstr "App Exposé"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Launchpad"
+msgstr "Launchpad"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Pinch with your thumb and three fingers"
+msgstr "Chụm ngón cái và ba ngón tay"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Spread your thumb and three fingers"
+msgstr "Xoè ngón cái và ba ngón tay"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe left or right with four fingers"
+msgstr "Vuốt sang trái hoặc phải bằng bốn ngón"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe left or right with three fingers"
+msgstr "Vuốt sang trái hoặc phải bằng ba ngón"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe up with four fingers"
+msgstr "Vuốt lên bằng bốn ngón"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe up with three fingers"
+msgstr "Vuốt lên bằng ba ngón"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe down with four fingers"
+msgstr "Vuốt xuống bằng bốn ngón"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe down with three fingers"
+msgstr "Vuốt xuống bằng ba ngón"

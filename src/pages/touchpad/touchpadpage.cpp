@@ -6,10 +6,13 @@
 #include "base/i18n.h"
 #include "pages/input/availability.h"
 #include "pages/input/compositorservice.h"
+#include "ui/layout.h"
 #include "ui/slider.h"
 #include "widgets/card.h"
 #include "widgets/listrow.h"
+#include "widgets/metrics.h"
 #include "widgets/rowcombobox.h"
+#include "widgets/sections.h"
 #include "widgets/sliderrow.h"
 #include "window/page.h"
 #include "window/pagelist.h"
@@ -87,6 +90,20 @@ public:
             m_touchpad.call("setSwipeFingers", int32_t(index == 0 ? 3 : 4));
         };
 
+        // What the compositor's gestures do, as they cannot be found by looking.
+        m_gestureList = content()->addChild<ColumnLayout>();
+        m_gestureList->setName("touchpad:gestureList");
+        m_gestureList->setSpacing(metrics::sectionLabelSpacing);
+        m_gestureList->setLayoutHints({.fillWidth = true});
+        m_gestureList->addChild<SectionLabel>(tr("Gestures"));
+        Card* list = m_gestureList->addChild<Card>(Card::Style::List);
+        m_switchDesks = list->addChild<InfoRow>(tr("Switch between desks"));
+        m_switchDesks->setName("touchpad:gesture:desks");
+        m_missionControl = list->addChild<InfoRow>(tr("Mission Control"));
+        m_appExpose = list->addChild<InfoRow>(tr("App Exposé"));
+        list->addChild<InfoRow>(tr("Launchpad"), tr("Pinch with your thumb and three fingers"));
+        list->addChild<InfoRow>(tr("Show Desktop"), tr("Spread your thumb and three fingers"));
+
         m_changed = m_touchpad.changed.connect([this] { update(); });
         update();
     }
@@ -114,7 +131,13 @@ private:
         m_naturalScroll->setChecked(m_touchpad.boolValue("naturalScroll", true));
         m_pointerSpeed->setValue(
                 std::round((m_touchpad.doubleValue("pointerAcceleration", 0) + 1) * kPointerSteps / 2));
-        m_swipeFingers->control()->setCurrentIndex(m_touchpad.intValue("swipeFingers", 3) == 4 ? 1 : 0);
+        const bool four = m_touchpad.intValue("swipeFingers", 3) == 4;
+        m_swipeFingers->control()->setCurrentIndex(four ? 1 : 0);
+        m_gestureList->setEnabled(available && enabled);
+        m_switchDesks->setValue(four ? tr("Swipe left or right with four fingers")
+                                     : tr("Swipe left or right with three fingers"));
+        m_missionControl->setValue(four ? tr("Swipe up with four fingers") : tr("Swipe up with three fingers"));
+        m_appExpose->setValue(four ? tr("Swipe down with four fingers") : tr("Swipe down with three fingers"));
         // The compositor's default: content under the fingers at 150%.
         m_scrollSpeed->setValue(std::round(
                 kDefaultScrollStep + 3 * std::log2(m_touchpad.doubleValue("scrollSpeed", 0.5) / kDefaultScrollSpeed)));
@@ -134,6 +157,10 @@ private:
     SliderRow* m_pointerSpeed;
     SliderRow* m_scrollSpeed;
     ComboRow* m_swipeFingers;
+    ColumnLayout* m_gestureList;
+    InfoRow* m_switchDesks;
+    InfoRow* m_missionControl;
+    InfoRow* m_appExpose;
 };
 
 } // namespace

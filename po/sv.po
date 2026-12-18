@@ -2921,3 +2921,55 @@ msgstr ""
 #: src/pages/display/displaypage.cpp
 msgid "Automatically adjust brightness"
 msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Gestures"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Switch between desks"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Mission Control"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "App Exposé"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Launchpad"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Pinch with your thumb and three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Spread your thumb and three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe left or right with four fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe left or right with three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe up with four fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe up with three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe down with four fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe down with three fingers"
+msgstr ""
