@@ -2930,3 +2930,15 @@ msgstr "تأثير التحجيم"
 
 msgid "Genie effect"
 msgstr "تأثير الجني"
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Swipe gestures"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Three fingers"
+msgstr ""
+
+#: src/pages/touchpad/touchpadpage.cpp
+msgid "Four fingers"
+msgstr ""
